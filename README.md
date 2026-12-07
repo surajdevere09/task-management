@@ -158,6 +158,36 @@ Planned entities include:
 
 Database design will focus on proper relationships, constraints, indexing, transactions, and query optimization.
 
+### Prisma & PostgreSQL Setup Steps
+
+1. **Configure `.env` with a TCP PostgreSQL URL**
+   - This project uses Prisma ORM 7 with `@prisma/adapter-pg` (`pg.Pool`), which requires a standard `postgresql://` or `postgres://` TCP URL (not a `prisma+postgres://` Accelerate URL):
+     ```env
+     DATABASE_URL="postgresql://<user>@localhost:5432/<database>"
+     ```
+   - For local `prisma migrate dev`, the database role must have `CREATEDB` permission so Prisma can create its temporary shadow database (for example: `ALTER ROLE <user> CREATEDB;`).
+
+2. **Generate the Prisma Client**
+   - After cloning or editing `prisma/schema.prisma`, generate the typed client into `src/generated/prisma`:
+     ```bash
+     npx prisma generate
+     ```
+
+3. **Create and apply migrations**
+   - Adding or modifying models in `prisma/schema.prisma` only updates the schema definition — PostgreSQL tables are not created or altered until a migration runs:
+     ```bash
+     npx prisma migrate dev --name <describe_change>
+     ```
+   - **`--name`** is a descriptive label for the change. Prisma prefixes it with a timestamp to create the migration folder under `prisma/migrations/` (for example, `--name init` creates `prisma/migrations/<timestamp>_init/migration.sql`) and records it in `_prisma_migrations`. If omitted, Prisma prompts interactively.
+   - For production/CI environments, apply already-committed migrations without creating new ones:
+     ```bash
+     npx prisma migrate deploy
+     ```
+
+4. **Startup and readiness verification**
+   - `PrismaService` checks `DATABASE_URL` and runs `SELECT 1` during `onModuleInit()` so startup fails fast if PostgreSQL is unreachable.
+   - `GET /api/health/ready` checks PostgreSQL connectivity alongside memory and disk thresholds.
+
 ## API Design
 
 The backend will expose RESTful APIs.

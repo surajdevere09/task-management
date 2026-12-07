@@ -1,9 +1,11 @@
-import { HttpStatus, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import {
   DiskHealthIndicator,
   HealthCheckService,
   MemoryHealthIndicator,
+  PrismaHealthIndicator,
 } from '@nestjs/terminus';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class HealthService {
@@ -11,6 +13,8 @@ export class HealthService {
     private readonly health: HealthCheckService,
     private readonly memory: MemoryHealthIndicator,
     private readonly disk: DiskHealthIndicator,
+    private readonly prismaHealth: PrismaHealthIndicator,
+    private readonly prisma: PrismaService,
   ) {}
 
   checkLiveness() {
@@ -19,10 +23,13 @@ export class HealthService {
 
   checkReadiness() {
     return this.health.check([
+      // PostgreSQL connection should respond within the default 1000ms timeout.
+      () => this.prismaHealth.pingCheck('database', this.prisma),
+
       // V8 heap memory should remain below 512 MB.
       () => this.memory.checkHeap('memory_heap', '512mb'),
 
-      // Total resident memory should remain below 1 GB
+      // Total resident memory should remain below 1 GB.
       () => this.memory.checkRSS('memory_rss', '1gb'),
 
       // Disk usage should remain below 90%.
