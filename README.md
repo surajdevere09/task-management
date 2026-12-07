@@ -1,114 +1,276 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# TaskFlow – Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## Overview
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+TaskFlow is a full-stack task and project management application designed to help individuals and teams organize projects, manage tasks, track progress, and collaborate effectively.
 
-## Description
+This repository contains the backend application, built using **NestJS and TypeScript**.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+The primary goal is to develop a scalable, maintainable, and production-ready backend while exploring modern backend engineering concepts, architectural patterns, and best practices.
 
-## Project setup
+This project is also a hands-on learning initiative focused on understanding how real-world backend systems are designed, implemented, tested, optimized, and deployed.
 
-```bash
-$ npm install
+## Technology Stack
+
+| Technology        | Purpose                        |
+| ----------------- | ------------------------------ |
+| NestJS            | Backend application framework  |
+| Node.js           | JavaScript runtime             |
+| TypeScript        | Type-safe development          |
+| PostgreSQL        | Relational database            |
+| Prisma ORM        | Database access and migrations |
+| REST API          | Client-server communication    |
+| JWT               | Authentication                 |
+| class-validator   | Request validation             |
+| Swagger / OpenAPI | API documentation              |
+| Jest              | Unit and integration testing   |
+| Docker            | Containerization               |
+
+_Technology choices and versions will be verified against their official documentation during implementation._
+
+## Project Objectives
+
+The backend will provide a reliable API to support the following capabilities:
+
+- User registration and authentication.
+- User profile management.
+- Project creation and management.
+- Project membership and collaboration.
+- Task creation, assignment, and management.
+- Task priorities, statuses, and deadlines.
+- Comments and discussions.
+- Labels and task categorization.
+- Notifications and activity tracking.
+- Dashboard and productivity analytics.
+
+## Planned Features
+
+### 1. Authentication and Authorization
+
+- User registration and login.
+- Password hashing and secure credential storage.
+- JWT-based authentication.
+- Access control and role-based permissions.
+- Refresh token management.
+- Protected API endpoints.
+
+### 2. User Management
+
+- User profile management.
+- Update profile information.
+- Manage account settings.
+- Retrieve user information.
+
+### 3. Project Management
+
+- Create, update, and delete projects.
+- Retrieve projects.
+- Add and remove project members.
+- Manage project-level permissions.
+
+### 4. Task Management
+
+- Create, update, and delete tasks.
+- Assign tasks to users.
+- Set task priorities.
+- Manage task statuses.
+- Set due dates.
+- Search, filter, sort, and paginate tasks.
+
+### 5. Collaboration
+
+- Add comments to tasks.
+- Manage task labels.
+- Track project activities.
+- Notify users about relevant changes.
+
+### 6. Advanced Features
+
+- Background job processing.
+- Email notifications.
+- Caching with Redis.
+- File attachments.
+- Real-time notifications.
+- Dashboard analytics.
+
+## Architecture
+
+The backend will follow a **modular monolith architecture** using NestJS.
+
+Business capabilities will be organized into independent modules, keeping responsibilities separated and making the application easier to maintain and extend.
+
+### Planned Project Structure
+
+```text
+src/
+├── common/
+│   ├── decorators/
+│   ├── filters/
+│   ├── guards/
+│   ├── interceptors/
+│   └── pipes/
+│
+├── config/
+│
+├── database/
+│
+├── modules/
+│   ├── auth/
+│   ├── users/
+│   ├── projects/
+│   ├── tasks/
+│   ├── comments/
+│   └── notifications/
+│
+├── app.module.ts
+└── main.ts
 ```
 
-## Compile and run the project
+The structure will evolve as the application grows. Additional abstractions will be introduced when justified by actual requirements.
 
-```bash
-# development
-$ npm run start
+### Architectural Principles
 
-# watch mode
-$ npm run start:dev
+- Separation of concerns.
+- Modular application design.
+- Dependency injection.
+- Single responsibility principle.
+- Centralized exception handling.
+- DTO-based request validation.
+- Secure authentication and authorization.
+- Consistent API responses.
+- Testable and maintainable business logic.
 
-# production mode
-$ npm run start:prod
-```
+## Database Design
 
-## Run tests
+PostgreSQL will be used as the primary relational database, with Prisma ORM for database access and schema management.
 
-```bash
-# unit tests
-$ npm run test
+Planned entities include:
 
-# e2e tests
-$ npm run test:e2e
+- Users
+- Projects
+- Project Members
+- Tasks
+- Comments
+- Labels
+- Task Labels
+- Activity Logs
+- Notifications
 
-# test coverage
-$ npm run test:cov
-```
+Database design will focus on proper relationships, constraints, indexing, transactions, and query optimization.
 
-## Deployment
+## API Design
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+The backend will expose RESTful APIs.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Example endpoint structure:
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+| Method | Endpoint           | Description         |
+| ------ | ------------------ | ------------------- |
+| POST   | /api/auth/register | Register a user     |
+| POST   | /api/auth/login    | Authenticate a user |
+| GET    | /api/users/me      | Get current user    |
+| POST   | /api/projects      | Create a project    |
+| GET    | /api/projects      | Retrieve projects   |
+| POST   | /api/tasks         | Create a task       |
+| GET    | /api/tasks         | Retrieve tasks      |
+| PATCH  | /api/tasks/:id     | Update a task       |
+| DELETE | /api/tasks/:id     | Delete a task       |
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+API contracts will be documented using Swagger / OpenAPI.
 
-## Observability
+## Development Roadmap
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+The application will be developed incrementally.
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+### Phase 1 – Foundation
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+- Initialize NestJS application.
+- Understand NestJS modules, controllers, and providers.
+- Configure environment variables.
+- Establish project architecture.
+- Configure PostgreSQL and Prisma.
+- Implement health-check endpoint.
 
-## Resources
+### Phase 2 – Database and Core Backend
 
-Check out a few resources that may come in handy when working with NestJS:
+- Design database schema.
+- Create Prisma models and migrations.
+- Implement CRUD operations.
+- Introduce DTOs and validation.
+- Implement centralized exception handling.
+- Understand transactions and database relationships.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Phase 3 – Authentication and Security
 
-## Support
+- User registration and login.
+- Password hashing.
+- JWT authentication.
+- Guards and custom decorators.
+- Role-based access control.
+- Security best practices.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### Phase 4 – Business Features
 
-## Stay in touch
+- Project management.
+- Task management.
+- Project membership.
+- Comments and labels.
+- Search, filtering, and pagination.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Phase 5 – Advanced Backend Engineering
 
-## License
+- Caching with Redis.
+- Background jobs and queues.
+- Notifications.
+- File uploads.
+- Performance optimization.
+- Database indexing.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Phase 6 – Testing and Production Readiness
+
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- API documentation.
+- Logging and monitoring.
+- Docker and deployment.
+- CI/CD pipeline.
+
+## Engineering Practices
+
+Throughout development, we will focus on:
+
+- Writing clean and readable TypeScript.
+- Following official framework documentation.
+- Using appropriate design patterns.
+- Writing tests alongside features.
+- Handling edge cases and failures.
+- Applying security best practices.
+- Reviewing performance and scalability.
+- Maintaining meaningful Git commits.
+
+## Learning Approach
+
+This project will be developed through hands-on implementation rather than simply following tutorials.
+
+For each feature, the development process will involve:
+
+1. Understanding the requirement.
+2. Evaluating architectural approaches.
+3. Designing the implementation.
+4. Writing the code.
+5. Testing the functionality.
+6. Reviewing edge cases and trade-offs.
+7. Refactoring and optimizing where necessary.
+
+Official documentation will be the primary reference for framework APIs, tooling, and implementation decisions.
+
+## Project Status
+
+**Status:** In Development
+
+The backend foundation is being established. Features will be implemented progressively as part of the development roadmap.
+
+---
+
+**TaskFlow Backend** – Building a production-oriented backend while mastering modern backend engineering with NestJS.
