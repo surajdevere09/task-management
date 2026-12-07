@@ -14,6 +14,6 @@ export class HealthController {
   @Get('ready')
   @HealthCheck()
   checkReadiness() {
-    return this.healthService.checkReadiness;
+    return this.healthService.checkReadiness();
   }
 }
